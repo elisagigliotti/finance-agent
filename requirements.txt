@@ -1,0 +1,8 @@
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4   # client segmentation (scripts/segment_clients.py)
+pytest>=8           # tests
+mcp>=1.9,<2         # MCP server/client (FastMCP API, as in the course slides)
+sentence-transformers>=3.0
+matplotlib>=3.8
+tabulate>=0.9

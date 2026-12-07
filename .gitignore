@@ -1,0 +1,29 @@
+# project instructions for coding assistants (never committed)
+CLAUDE.md
+
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# raw Kaggle dataset (1.6 GB, re-download with the instructions in README.md)
+data/raw/
+data/client_profiles.csv
+
+# per-user runtime state
+memory/
+*.db
+
+# experiment logs (results live in eval/results/)
+eval/log_*.txt
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.nav
+report/*.out
+report/*.snm
+report/*.toc
+report/compile*.txt
