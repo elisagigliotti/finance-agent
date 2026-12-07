@@ -90,6 +90,12 @@ def test_memory_skill_and_context_clearing(mcp, tmp_path):
     assert "monthly-report" in fresh.messages[0]["content"]                      # skills index
 
 
+def test_skill_called_as_tool_is_loaded(mcp, tmp_path):
+    agent = make(mcp, [call("monthly-report", month="2019-10"), "Ok."], tmp_path)
+    t = agent.chat("monthly report for October 2019")
+    assert t.tool_calls[0]["ok"] and "Steps" in t.tool_calls[0]["result"]["instructions"]
+
+
 @pytest.mark.parametrize("answer, bad", [
     ("A settembre hai speso 5.799,61 $, netto 4.407,61 $ (circa 4.408).", []),
     ("Hai speso 4407.61 e risparmiato 1234.50.", [1234.5]),

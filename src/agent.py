@@ -101,6 +101,10 @@ class Agent:
             return memory.remember(self.user, args.get("note", ""), self.memory_dir), True
         if name == "load_skill":
             return skills.load(args.get("name", "")), True
+        if self.use_tools and self.use_skills and name in {s["name"] for s in skills.index()}:
+            # small models often call a listed skill as if it were a tool: load it instead of failing
+            return {**skills.load(name), "note": f"'{name}' is a skill, not a tool: follow these "
+                    "instructions using the available tools."}, True
         if not isinstance(args, dict):
             return {"error": "Arguments must be an object."}, False
         result = self.mcp.call(name, args)

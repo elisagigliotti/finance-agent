@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import threading
 from pathlib import Path
 
@@ -51,6 +52,16 @@ def simplify_schema(schema: dict, param_docs: dict[str, str]) -> dict:
     return {"type": "object", "properties": props, "required": schema.get("required", [])}
 
 
+def _server_errlog():
+    """Where the server subprocess writes its stderr. Jupyter replaces sys.stderr with a
+    stream that has no file descriptor, which subprocess cannot use: fall back to a log file."""
+    try:
+        sys.stderr.fileno()
+        return sys.stderr
+    except Exception:
+        return open(Path(tempfile.gettempdir()) / "finance_mcp_server.log", "a", encoding="utf-8")
+
+
 class FinanceMCP:
     def __init__(self, user: int | str, db_dir: str | Path | None = None, kb_dir: str | Path | None = None):
         env = {**os.environ, "FINANCE_USER": str(user), "PYTHONPATH": str(ROOT)}
@@ -71,8 +82,9 @@ class FinanceMCP:
     # ------------------------------------------------------------------ lifecycle
     async def _main(self):
         self._stop = asyncio.Event()
+        errlog = _server_errlog()
         try:
-            async with stdio_client(self._params) as (read, write):
+            async with stdio_client(self._params, errlog=errlog) as (read, write):
                 async with ClientSession(read, write) as session:
                     await session.initialize()
                     self.tools = (await session.list_tools()).tools
@@ -82,12 +94,16 @@ class FinanceMCP:
         except BaseException as e:            # surface start-up errors to the caller
             self._error = e
             self._ready.set()
+        finally:
+            if errlog is not sys.stderr:
+                errlog.close()
 
     def start(self) -> "FinanceMCP":
         self._thread.start()
         self._task = asyncio.run_coroutine_threadsafe(self._main(), self._loop)
-        if not self._ready.wait(timeout=60):
-            raise TimeoutError("MCP server did not start within 60 s.")
+        # the server builds the knowledge-base index before serving (embedding model load)
+        if not self._ready.wait(timeout=180):
+            raise TimeoutError("MCP server did not start within 180 s.")
         if self._error:
             raise RuntimeError(f"MCP server failed to start: {self._error!r}")
         return self
