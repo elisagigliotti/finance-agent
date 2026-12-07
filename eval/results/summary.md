@@ -114,3 +114,42 @@
 | ('fixed', '40', 'dense')         |      0.833 |      0.917 |      0.972 | 0.887 |
 | ('overlap', '40', 'dense')       |      0.833 |      0.944 |      0.972 | 0.883 |
 | ('overlap', '80', 'dense')       |      0.806 |      0.944 |      1     | 0.883 |
+
+## Raw dataset
+
+|              | value      |
+|:-------------|:-----------|
+| transactions | 13305915   |
+| clients      | 1219       |
+| first_date   | 2010-01-01 |
+| last_date    | 2019-10-31 |
+
+## Client segments (k-means, k chosen by silhouette)
+
+|                  |       value |
+|:-----------------|------------:|
+| eligible_clients | 1138        |
+| k                |    5        |
+| silhouette       |    0.151321 |
+| k_min            |    4        |
+| k_max            |    8        |
+| dev_clients      |  797        |
+| test_clients     |  341        |
+
+| name            |   n_clients |   spend_ratio | largest_share   |   largest_share_pct |
+|:----------------|------------:|--------------:|:----------------|--------------------:|
+| balanced        |         504 |        0.8553 | groceries       |                  18 |
+| household       |         306 |        1.386  | groceries       |                  27 |
+| commuter_online |         154 |        1.5071 | transport       |                  42 |
+| dining_out      |         113 |        1.2318 | dining          |                  29 |
+| transfer_heavy  |          61 |        1.9462 | money_transfer  |                  44 |
+
+## Ingestion of the evaluation users' exports
+
+|   user |   rows_read |   inserted |   rejected |   by_mcc |   reimport_inserted |
+|-------:|------------:|-----------:|-----------:|---------:|--------------------:|
+|    799 |        3167 |       3120 |         47 |     3066 |                   0 |
+|    964 |        3778 |       3721 |         57 |     3687 |                   0 |
+|    989 |        6187 |       6116 |         71 |     5942 |                   0 |
+|   1493 |        3979 |       3930 |         49 |     3763 |                   0 |
+|   1736 |       13042 |      12894 |        148 |    12848 |                   0 |

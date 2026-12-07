@@ -64,7 +64,7 @@ python eval/eval_retrieval.py
 python eval/build_gold_set.py
 python eval/run_eval.py --exp harness no_harness vague no_verifier kb_classic kb_agentic attack --model gemma4:e4b
 python eval/run_eval.py --exp harness no_harness vague no_verifier kb_classic kb_agentic attack --model qwen2.5:3b
-python eval/analyze.py          # -> eval/results/summary.md and charts
+python eval/analyze.py          # -> eval/results/: summary.md, charts, results.tex, tables/*.tex
 ```
 Colab: open `main.ipynb` (Unsloth backend, T4 GPU).
 
@@ -72,7 +72,7 @@ Notes
 * The system lives on 2019-10-31, the last day of the dataset (`src/config.py`).
 * `eval/results/traces/*.jsonl` hold one record per run (answer, tool calls, metrics) and are the
   source of truth; `runs_*.csv` are flat views. `run_eval.py` resumes from them.
-* `eval/results/pilot/` holds the first run with the v1 tool interface (see the report).
+* `eval/results/pilot/` holds the first run with the v1 tool interface (tool interface v1 vs v2 in `summary.md`).
 * The MCP server builds the knowledge-base index before serving: loading torch from inside the
   running stdio loop hangs on Windows (`FINANCE_KB_PRELOAD=0` disables it).
 
@@ -84,5 +84,4 @@ src/        harness (agent, llm, prompts, guardrails, memory, skills), MCP serve
 scripts/    data preparation          eval/      experiments and analysis
 skills/     SKILL.md procedures        tests/     pytest (deterministic layer + scripted agent)
 data/       kb, statements, processed segments, eval gold sets (raw dataset not included)
-report/     report and slides
 ```
