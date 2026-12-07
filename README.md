@@ -8,7 +8,7 @@ server, and the harness verifies that the answer contains only numbers produced 
 ## Architecture
 
 ```
-user ──> Agent loop (src/agent.py) ──────────────────────────────────────────────┐
+user ──> Agent loop (src/agent.py) ───────────────────────────────────────────────┐
           · system prompt (src/prompts.py) + memory (memory/) + skills index      │
           · parser of tool calls (src/llm.py: Gemma 4 / Qwen / JSON formats)      │
           · guardrails (src/guardrails.py): untrusted marking, confirmation,      │
@@ -24,7 +24,7 @@ user ──> Agent loop (src/agent.py) ─────────────�
           search_finance_kb                                                       │
           │                                │                                      │
           ▼                                ▼                                      │
-  SQLite per user (src/store)      Knowledge base data/kb/*.md                   │
+  SQLite per user (src/store)      Knowledge base data/kb/*.md                    │
   transactions, budgets, goals     hybrid index: dense + BM25 + RRF (src/retrieval)
   ▲                                                                               │
   ingestion pipeline (src/ingestion): load CSV/JSON -> normalize -> validate ->   │
