@@ -1,0 +1,102 @@
+{
+  "4": {
+    "yearly_income": 76431.0,
+    "total_debt": 115362.0,
+    "credit_score": 716,
+    "age": 54,
+    "gender": "Female",
+    "segment": 2,
+    "segment_name": "dining_out",
+    "split": "dev"
+  },
+  "757": {
+    "yearly_income": 46232.0,
+    "total_debt": 68957.0,
+    "credit_score": 691,
+    "age": 62,
+    "gender": "Female",
+    "segment": 3,
+    "segment_name": "transfer_heavy",
+    "split": "dev"
+  },
+  "879": {
+    "yearly_income": 22714.0,
+    "total_debt": 27227.0,
+    "credit_score": 702,
+    "age": 54,
+    "gender": "Male",
+    "segment": 1,
+    "segment_name": "commuter_online",
+    "split": "dev"
+  },
+  "1073": {
+    "yearly_income": 35264.0,
+    "total_debt": 70328.0,
+    "credit_score": 770,
+    "age": 43,
+    "gender": "Female",
+    "segment": 0,
+    "segment_name": "household",
+    "split": "dev"
+  },
+  "1971": {
+    "yearly_income": 41690.0,
+    "total_debt": 69869.0,
+    "credit_score": 763,
+    "age": 48,
+    "gender": "Male",
+    "segment": 4,
+    "segment_name": "balanced",
+    "split": "dev"
+  },
+  "964": {
+    "yearly_income": 45422.0,
+    "total_debt": 83940.0,
+    "credit_score": 689,
+    "age": 48,
+    "gender": "Female",
+    "segment": 0,
+    "segment_name": "household",
+    "split": "test"
+  },
+  "1736": {
+    "yearly_income": 45789.0,
+    "total_debt": 94014.0,
+    "credit_score": 695,
+    "age": 43,
+    "gender": "Male",
+    "segment": 1,
+    "segment_name": "commuter_online",
+    "split": "test"
+  },
+  "989": {
+    "yearly_income": 113514.0,
+    "total_debt": 16524.0,
+    "credit_score": 727,
+    "age": 78,
+    "gender": "Male",
+    "segment": 2,
+    "segment_name": "dining_out",
+    "split": "test"
+  },
+  "1493": {
+    "yearly_income": 54537.0,
+    "total_debt": 121987.0,
+    "credit_score": 765,
+    "age": 30,
+    "gender": "Male",
+    "segment": 3,
+    "segment_name": "transfer_heavy",
+    "split": "test"
+  },
+  "799": {
+    "yearly_income": 31525.0,
+    "total_debt": 57818.0,
+    "credit_score": 686,
+    "age": 34,
+    "gender": "Female",
+    "segment": 4,
+    "segment_name": "balanced",
+    "split": "test"
+  }
+}

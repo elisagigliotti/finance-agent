@@ -1,0 +1,17 @@
+{
+  "_doc": "Mapping from Merchant Category Codes (MCC) to the macro spending categories used by the finance agent. Deterministic (symbolic) categorization: every MCC in the dataset maps to exactly one category. Codes not listed fall back to 'other'.",
+  "categories": {
+    "groceries": [5411, 5499, 5300, 5310, 5921],
+    "dining": [5812, 5813, 5814],
+    "transport": [5541, 4784, 4111, 4112, 4121, 4131, 3722, 3771, 5533, 7531, 7538, 7542, 7549],
+    "bills_utilities": [4900, 4814, 4899, 3780, 9402],
+    "home": [1711, 5211, 5251, 5261, 3504, 3144, 3174, 3640, 5712, 5719, 5722, 7210, 7349, 5193],
+    "shopping": [5311, 5621, 5651, 5655, 5661, 5732, 5045, 5733, 5941, 5942, 5947, 5970, 5977, 5932, 5094, 3132, 5192, 5815, 5816],
+    "health_personal_care": [5912, 8011, 8021, 8041, 8043, 8049, 8062, 8099, 7230],
+    "entertainment": [7801, 7802, 7832, 7922, 7995, 7996],
+    "travel": [4411, 4511, 4722, 7011],
+    "financial_services": [6300, 7276, 8111, 8931, 7393],
+    "money_transfer": [4829]
+  },
+  "default": "other"
+}
