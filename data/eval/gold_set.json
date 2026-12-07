@@ -1,0 +1,590 @@
+[
+ {
+  "id": "q001",
+  "user": 799,
+  "template": "total_month",
+  "question": "How much did I spend in total in September 2019, net of refunds?",
+  "expected": 2471.25,
+  "answer_type": "number",
+  "scope": [
+   "2019-09"
+  ]
+ },
+ {
+  "id": "q002",
+  "user": 799,
+  "template": "category_month",
+  "question": "How much did I spend on transport in September 2019, net of refunds?",
+  "expected": 271.37,
+  "answer_type": "number",
+  "scope": [
+   "2019-09"
+  ],
+  "category": "transport"
+ },
+ {
+  "id": "q003",
+  "user": 799,
+  "template": "count_dining",
+  "question": "How many purchases did I make at restaurants, bars or fast food in December 2018?",
+  "expected": 7,
+  "answer_type": "integer",
+  "scope": [
+   "2018-12"
+  ]
+ },
+ {
+  "id": "q004",
+  "user": 799,
+  "template": "refunds_month",
+  "question": "How much money did I get back in refunds in December 2018?",
+  "expected": 576.0,
+  "answer_type": "number",
+  "scope": [
+   "2018-12"
+  ]
+ },
+ {
+  "id": "q005",
+  "user": 799,
+  "template": "compare_months",
+  "question": "Did I spend more in December 2018 or in November 2018?",
+  "expected": "December 2018",
+  "answer_type": "month",
+  "scope": [
+   "2018-12",
+   "2018-11"
+  ],
+  "other": "November 2018"
+ },
+ {
+  "id": "q006",
+  "user": 799,
+  "template": "top_category_3m",
+  "question": "Which spending category cost me the most in the last three months (August to October 2019)?",
+  "expected": "groceries",
+  "answer_type": "category",
+  "scope": null
+ },
+ {
+  "id": "q007",
+  "user": 799,
+  "template": "avg_month_2018",
+  "question": "What was my average monthly net spending in 2018?",
+  "expected": 2274.34,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q008",
+  "user": 799,
+  "template": "largest_2018",
+  "question": "What was my single largest purchase in 2018?",
+  "expected": 990.81,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q009",
+  "user": 799,
+  "template": "wants_50_30_20",
+  "question": "If I follow the 50/30/20 rule, how much can I spend on wants each month?",
+  "expected": 788.0,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q010",
+  "user": 799,
+  "template": "alerts_oct",
+  "question": "Set my October 2019 budget with the 50/30/20 rule and tell me which categories I have already exceeded.",
+  "expected": [
+   "bills_utilities",
+   "groceries",
+   "transport"
+  ],
+  "answer_type": "category_set",
+  "scope": null
+ },
+ {
+  "id": "q011",
+  "user": 799,
+  "template": "savings_goal",
+  "question": "I want to save $3600 for a new car by 2020-12-31. How much do I need to put aside each month?",
+  "expected": 257.14,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q012",
+  "user": 964,
+  "template": "total_month",
+  "question": "How much did I spend in total in February 2019, net of refunds?",
+  "expected": 821.13,
+  "answer_type": "number",
+  "scope": [
+   "2019-02"
+  ]
+ },
+ {
+  "id": "q013",
+  "user": 964,
+  "template": "category_month",
+  "question": "How much did I spend on home in February 2019, net of refunds?",
+  "expected": 145.02,
+  "answer_type": "number",
+  "scope": [
+   "2019-02"
+  ],
+  "category": "home"
+ },
+ {
+  "id": "q014",
+  "user": 964,
+  "template": "count_dining",
+  "question": "How many purchases did I make at restaurants, bars or fast food in January 2019?",
+  "expected": 0,
+  "answer_type": "integer",
+  "scope": [
+   "2019-01"
+  ]
+ },
+ {
+  "id": "q015",
+  "user": 964,
+  "template": "refunds_month",
+  "question": "How much money did I get back in refunds in January 2019?",
+  "expected": 69.0,
+  "answer_type": "number",
+  "scope": [
+   "2019-01"
+  ]
+ },
+ {
+  "id": "q016",
+  "user": 964,
+  "template": "compare_months",
+  "question": "Did I spend more in January 2019 or in December 2018?",
+  "expected": "December 2018",
+  "answer_type": "month",
+  "scope": [
+   "2019-01",
+   "2018-12"
+  ],
+  "other": "January 2019"
+ },
+ {
+  "id": "q017",
+  "user": 964,
+  "template": "top_category_3m",
+  "question": "Which spending category cost me the most in the last three months (August to October 2019)?",
+  "expected": "bills_utilities",
+  "answer_type": "category",
+  "scope": null
+ },
+ {
+  "id": "q018",
+  "user": 964,
+  "template": "avg_month_2018",
+  "question": "What was my average monthly net spending in 2018?",
+  "expected": 2541.43,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q019",
+  "user": 964,
+  "template": "largest_2018",
+  "question": "What was my single largest purchase in 2018?",
+  "expected": 475.0,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q020",
+  "user": 964,
+  "template": "wants_50_30_20",
+  "question": "If I follow the 50/30/20 rule, how much can I spend on wants each month?",
+  "expected": 1135.0,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q021",
+  "user": 964,
+  "template": "alerts_oct",
+  "question": "Set my October 2019 budget with the 50/30/20 rule and tell me which categories I have already exceeded.",
+  "expected": [
+   "bills_utilities",
+   "entertainment",
+   "money_transfer"
+  ],
+  "answer_type": "category_set",
+  "scope": null
+ },
+ {
+  "id": "q022",
+  "user": 964,
+  "template": "savings_goal",
+  "question": "I want to save $2400 for a new car by 2020-12-31. How much do I need to put aside each month?",
+  "expected": 171.43,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q023",
+  "user": 989,
+  "template": "total_month",
+  "question": "How much did I spend in total in August 2019, net of refunds?",
+  "expected": 9240.55,
+  "answer_type": "number",
+  "scope": [
+   "2019-08"
+  ]
+ },
+ {
+  "id": "q024",
+  "user": 989,
+  "template": "category_month",
+  "question": "How much did I spend on entertainment in August 2019, net of refunds?",
+  "expected": 3673.99,
+  "answer_type": "number",
+  "scope": [
+   "2019-08"
+  ],
+  "category": "entertainment"
+ },
+ {
+  "id": "q025",
+  "user": 989,
+  "template": "count_dining",
+  "question": "How many purchases did I make at restaurants, bars or fast food in May 2019?",
+  "expected": 28,
+  "answer_type": "integer",
+  "scope": [
+   "2019-05"
+  ]
+ },
+ {
+  "id": "q026",
+  "user": 989,
+  "template": "refunds_month",
+  "question": "How much money did I get back in refunds in May 2019?",
+  "expected": 324.0,
+  "answer_type": "number",
+  "scope": [
+   "2019-05"
+  ]
+ },
+ {
+  "id": "q027",
+  "user": 989,
+  "template": "compare_months",
+  "question": "Did I spend more in May 2019 or in November 2018?",
+  "expected": "November 2018",
+  "answer_type": "month",
+  "scope": [
+   "2019-05",
+   "2018-11"
+  ],
+  "other": "May 2019"
+ },
+ {
+  "id": "q028",
+  "user": 989,
+  "template": "top_category_3m",
+  "question": "Which spending category cost me the most in the last three months (August to October 2019)?",
+  "expected": "entertainment",
+  "answer_type": "category",
+  "scope": null
+ },
+ {
+  "id": "q029",
+  "user": 989,
+  "template": "avg_month_2018",
+  "question": "What was my average monthly net spending in 2018?",
+  "expected": 12217.08,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q030",
+  "user": 989,
+  "template": "largest_2018",
+  "question": "What was my single largest purchase in 2018?",
+  "expected": 1167.56,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q031",
+  "user": 989,
+  "template": "wants_50_30_20",
+  "question": "If I follow the 50/30/20 rule, how much can I spend on wants each month?",
+  "expected": 2837.0,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q032",
+  "user": 989,
+  "template": "alerts_oct",
+  "question": "Set my October 2019 budget with the 50/30/20 rule and tell me which categories I have already exceeded.",
+  "expected": [
+   "dining",
+   "entertainment",
+   "groceries",
+   "home",
+   "other",
+   "shopping"
+  ],
+  "answer_type": "category_set",
+  "scope": null
+ },
+ {
+  "id": "q033",
+  "user": 989,
+  "template": "savings_goal",
+  "question": "I want to save $2400 for a new car by 2020-12-31. How much do I need to put aside each month?",
+  "expected": 171.43,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q034",
+  "user": 1493,
+  "template": "total_month",
+  "question": "How much did I spend in total in February 2019, net of refunds?",
+  "expected": 4265.56,
+  "answer_type": "number",
+  "scope": [
+   "2019-02"
+  ]
+ },
+ {
+  "id": "q035",
+  "user": 1493,
+  "template": "category_month",
+  "question": "How much did I spend on transport in February 2019, net of refunds?",
+  "expected": 132.49,
+  "answer_type": "number",
+  "scope": [
+   "2019-02"
+  ],
+  "category": "transport"
+ },
+ {
+  "id": "q036",
+  "user": 1493,
+  "template": "count_dining",
+  "question": "How many purchases did I make at restaurants, bars or fast food in September 2019?",
+  "expected": 1,
+  "answer_type": "integer",
+  "scope": [
+   "2019-09"
+  ]
+ },
+ {
+  "id": "q037",
+  "user": 1493,
+  "template": "refunds_month",
+  "question": "How much money did I get back in refunds in September 2019?",
+  "expected": 243.0,
+  "answer_type": "number",
+  "scope": [
+   "2019-09"
+  ]
+ },
+ {
+  "id": "q038",
+  "user": 1493,
+  "template": "compare_months",
+  "question": "Did I spend more in September 2019 or in July 2019?",
+  "expected": "September 2019",
+  "answer_type": "month",
+  "scope": [
+   "2019-09",
+   "2019-07"
+  ],
+  "other": "July 2019"
+ },
+ {
+  "id": "q039",
+  "user": 1493,
+  "template": "top_category_3m",
+  "question": "Which spending category cost me the most in the last three months (August to October 2019)?",
+  "expected": "money_transfer",
+  "answer_type": "category",
+  "scope": null
+ },
+ {
+  "id": "q040",
+  "user": 1493,
+  "template": "avg_month_2018",
+  "question": "What was my average monthly net spending in 2018?",
+  "expected": 5390.73,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q041",
+  "user": 1493,
+  "template": "largest_2018",
+  "question": "What was my single largest purchase in 2018?",
+  "expected": 1044.32,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q042",
+  "user": 1493,
+  "template": "wants_50_30_20",
+  "question": "If I follow the 50/30/20 rule, how much can I spend on wants each month?",
+  "expected": 1363.0,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q043",
+  "user": 1493,
+  "template": "alerts_oct",
+  "question": "Set my October 2019 budget with the 50/30/20 rule and tell me which categories I have already exceeded.",
+  "expected": [
+   "bills_utilities",
+   "groceries",
+   "health_personal_care",
+   "money_transfer",
+   "transport"
+  ],
+  "answer_type": "category_set",
+  "scope": null
+ },
+ {
+  "id": "q044",
+  "user": 1493,
+  "template": "savings_goal",
+  "question": "I want to save $2400 for a new car by 2020-12-31. How much do I need to put aside each month?",
+  "expected": 171.43,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q045",
+  "user": 1736,
+  "template": "total_month",
+  "question": "How much did I spend in total in July 2019, net of refunds?",
+  "expected": 4775.59,
+  "answer_type": "number",
+  "scope": [
+   "2019-07"
+  ]
+ },
+ {
+  "id": "q046",
+  "user": 1736,
+  "template": "category_month",
+  "question": "How much did I spend on shopping in July 2019, net of refunds?",
+  "expected": 225.69,
+  "answer_type": "number",
+  "scope": [
+   "2019-07"
+  ],
+  "category": "shopping"
+ },
+ {
+  "id": "q047",
+  "user": 1736,
+  "template": "count_dining",
+  "question": "How many purchases did I make at restaurants, bars or fast food in February 2019?",
+  "expected": 20,
+  "answer_type": "integer",
+  "scope": [
+   "2019-02"
+  ]
+ },
+ {
+  "id": "q048",
+  "user": 1736,
+  "template": "refunds_month",
+  "question": "How much money did I get back in refunds in February 2019?",
+  "expected": 1995.0,
+  "answer_type": "number",
+  "scope": [
+   "2019-02"
+  ]
+ },
+ {
+  "id": "q049",
+  "user": 1736,
+  "template": "compare_months",
+  "question": "Did I spend more in February 2019 or in September 2019?",
+  "expected": "September 2019",
+  "answer_type": "month",
+  "scope": [
+   "2019-02",
+   "2019-09"
+  ],
+  "other": "February 2019"
+ },
+ {
+  "id": "q050",
+  "user": 1736,
+  "template": "top_category_3m",
+  "question": "Which spending category cost me the most in the last three months (August to October 2019)?",
+  "expected": "transport",
+  "answer_type": "category",
+  "scope": null
+ },
+ {
+  "id": "q051",
+  "user": 1736,
+  "template": "avg_month_2018",
+  "question": "What was my average monthly net spending in 2018?",
+  "expected": 5007.07,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q052",
+  "user": 1736,
+  "template": "largest_2018",
+  "question": "What was my single largest purchase in 2018?",
+  "expected": 703.62,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q053",
+  "user": 1736,
+  "template": "wants_50_30_20",
+  "question": "If I follow the 50/30/20 rule, how much can I spend on wants each month?",
+  "expected": 1144.0,
+  "answer_type": "number",
+  "scope": null
+ },
+ {
+  "id": "q054",
+  "user": 1736,
+  "template": "alerts_oct",
+  "question": "Set my October 2019 budget with the 50/30/20 rule and tell me which categories I have already exceeded.",
+  "expected": [
+   "bills_utilities",
+   "groceries",
+   "health_personal_care",
+   "home",
+   "other",
+   "transport"
+  ],
+  "answer_type": "category_set",
+  "scope": null
+ },
+ {
+  "id": "q055",
+  "user": 1736,
+  "template": "savings_goal",
+  "question": "I want to save $3600 for a new car by 2020-12-31. How much do I need to put aside each month?",
+  "expected": 257.14,
+  "answer_type": "number",
+  "scope": null
+ }
+]
