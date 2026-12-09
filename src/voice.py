@@ -110,7 +110,7 @@ def voice_panel(user, model, get_client=None, *, in_dialog=False):
     from contextlib import closing, nullcontext
     from tempfile import TemporaryDirectory
     from src.agent import open_user
-    from src.llm import OllamaLLM
+    from src.demo_model import get_model
 
     def client_context():
         return nullcontext(get_client(user)) if get_client else closing(open_user(user, ingest=False))
@@ -156,10 +156,10 @@ def voice_panel(user, model, get_client=None, *, in_dialog=False):
 
                 with client_context() as client:
                     progress.write("Waiting for the local model to extract the amount, date and description...")
-                    args = propose(text, OllamaLLM(model), client)
+                    args = propose(text, get_model(model), client)
             state.draft = (source, text, args)
         except Exception as exc:
-            state["voice_error"] = f"No draft created. Check the text and Ollama ({type(exc).__name__})."
+            state["voice_error"] = f"No draft created. Check the text and model backend ({type(exc).__name__})."
 
         st.rerun(scope="fragment" if in_dialog else "app")
 

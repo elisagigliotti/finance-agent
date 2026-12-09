@@ -8,11 +8,11 @@ from html import escape
 
 import streamlit as st
 from src import config
-from src.agent import Agent, open_user
+from src.agent import open_user
 from src.finance import budget, reports, savings
 from src.finance.periods import month_bounds
-from src.llm import OllamaLLM
-from src.ingestion.pipeline import ingest_file
+from src.demo_model import get_model, model_options
+from src.demo_workspace import DashboardAgent, assistant_settings, transactions, import_panel, goals_panel
 from src.store import db
 from src.demo_access import ReadOnlyMCP, budget_rows, budget_request, budget_defaults, split_limits, save_reviewed
 
@@ -39,20 +39,18 @@ with st.sidebar:
     user = st.selectbox("Sample account", users)
     st.caption("Local demo. Anyone using this page can select a sample account.")
     month_date = st.date_input("Reporting month", key="report_date")
-    model = st.selectbox("Chat model", ["qwen2.5:3b", "gemma4:e4b"])
+    model = st.selectbox("Chat model", model_options())
 
 state = st.session_state
-if user not in state.get("imported_accounts", set()):
-    try:
-        with closing(db.init_user(user)) as conn:
-            ingest_file(conn, config.STATEMENTS / f"user_{user}.csv")
-    except Exception as exc:
-        st.error(f"Could not open this sample account ({type(exc).__name__}). Check the statements and restart the app.")
-        st.stop()
-    state.imported_accounts = state.get("imported_accounts", set()) | {user}
-
-if state.get("account") != (user, model):
-    state.account = (user, model)
+if user not in state.get("initialized_accounts", set()):
+    with closing(db.init_user(user)):
+        pass
+    state.initialized_accounts = state.get("initialized_accounts", set()) | {user}
+use_memory, use_skills = assistant_settings(user)
+account = (user, model, use_memory, use_skills)
+if state.get("account") != account:
+    state.account = account
+    state.pop("statement_preview", None)
     state.history = []
     state.context = None
     state.pop("draft", None)
@@ -65,6 +63,9 @@ with closing(db.connect(user)) as conn:
     stored_budget = budget.get_budget(conn, month)
     limits = budget_rows(conn, month)
     goals = savings.list_goals(conn)
+
+if notice := state.pop("workspace_notice", None):
+    st.success(notice)
 
 show_chat = st.sidebar.toggle("Show assistant", value=True)
 if show_chat:
@@ -87,7 +88,14 @@ with overview:
     .finance-card strong {display:block;font-size:clamp(1.25rem,3vw,2rem);line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
     </style><div class="finance-cards">""" + "".join(cards) + "</div>")
 
-    spending, plans = st.tabs(["Spending", "Budget & goals"])
+    spending, plans, ledger, imports = st.tabs(["Spending", "Budget & goals", "Transactions", "Import statement"])
+
+    with ledger:
+        transactions(user, start, end)
+
+    with imports:
+        import_panel(user)
+
     with spending:
         st.subheader("Purchases by category")
         rows = [{"Category": r["category"].replace("_", " ").capitalize(), "Purchases (USD)": r["spent"]} for r in summary["by_category"] if r["spent"] > 0]
@@ -113,7 +121,7 @@ with overview:
             with st.expander("View amounts"):
                 st.dataframe(rows, hide_index=True)
         else:
-            st.info("No purchases recorded this month.")
+            st.info("No purchases this month. For a new account, open Import statement to load its sample data.")
 
     with plans:
         st.subheader("Monthly budget")
@@ -138,6 +146,7 @@ with overview:
 
         if not goals:
             st.caption("No savings goals for this account.")
+        goals_panel(user, goals)
 
 
 def start_budget(text):
@@ -235,10 +244,10 @@ def open_assistant():
 
         try:
             client = session_client(user)
-            agent = Agent(OllamaLLM(model), ReadOnlyMCP(client), user, use_memory=False, use_skills=False, log=show_progress, confirm=lambda *_: False)
+            agent = DashboardAgent(get_model(model), ReadOnlyMCP(client), user, use_memory=use_memory, use_skills=use_skills, log=show_progress, confirm=lambda *_: False)
 
             if state.context:
-                agent.messages = state.context.copy()
+                agent.messages = [agent.messages[0], *state.context[1:]]
             instruction = "Dashboard chat tools are read-only. Never claim to have saved a budget. For changes use Prepare monthly budget."
 
             if instruction not in agent.messages[0]["content"]:
@@ -249,7 +258,7 @@ def open_assistant():
             state.context = agent.messages
             state.history.extend([("user", prompt), ("assistant", answer)])
         except Exception as exc:
-            st.error(f"Assistant unavailable. Check Ollama and MCP ({type(exc).__name__}).")
+            st.error(f"Assistant unavailable. Check the model backend and MCP ({type(exc).__name__}).")
         else:
             with conversation.chat_message("assistant"):
                 st.write(answer)

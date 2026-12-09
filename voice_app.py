@@ -2,6 +2,7 @@
 
 import streamlit as st
 from src import config
+from src.demo_model import model_options
 from src.voice import voice_panel
 
 from src.agent import open_user
@@ -20,4 +21,4 @@ if not users:
     st.stop()
 
 user = st.selectbox("Demo user", users)
-voice_panel(user, "qwen2.5:3b", session_client)
+voice_panel(user, model_options()[0], session_client)
