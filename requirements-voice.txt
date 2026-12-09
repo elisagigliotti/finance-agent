@@ -1,0 +1,4 @@
+-r requirements.txt
+streamlit>=1.68,<2
+faster-whisper>=1.1,<2
+av>=11
