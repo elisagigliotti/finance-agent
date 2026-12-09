@@ -28,4 +28,4 @@ def gpu_model():
 
 
 def get_model(model_id):
-    return gpu_model() if model_id == UNSLOTH_ID else OllamaLLM(model_id)
+    return gpu_model() if model_id == UNSLOTH_ID else OllamaLLM(model_id, host=os.environ.get("FINANCE_OLLAMA_URL", "http://127.0.0.1:11434"))
