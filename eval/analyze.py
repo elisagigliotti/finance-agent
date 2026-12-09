@@ -269,7 +269,7 @@ def latex_macros(runs: pd.DataFrame, pilot: pd.DataFrame | None, extra: dict | N
     """eval/results/results.tex: one \\newcommand per number quoted in the report and slides."""
     pct = lambda x: "--" if pd.isna(x) else f"{100 * x:.0f}\\%"      # noqa: E731
     m = {}
-    models = {"G": "gemma4:e4b", "Q": "qwen2.5:3b"}
+    models = {"G": "gemma4:e4b", "Q": "qwen2.5:3b", "QB": "qwen2.5:7b"}
     for k, model in models.items():
         r = runs[runs["model"] == model]
         acc = lambda e, sub=r: sub.loc[sub["exp"] == e, "correct"].astype(float).mean()  # noqa: E731

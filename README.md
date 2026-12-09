@@ -64,6 +64,7 @@ python eval/eval_retrieval.py
 python eval/build_gold_set.py
 python eval/run_eval.py --exp harness no_harness vague no_verifier kb_classic kb_agentic attack --model gemma4:e4b
 python eval/run_eval.py --exp harness no_harness vague no_verifier kb_classic kb_agentic attack --model qwen2.5:3b
+python eval/run_eval.py --exp harness no_harness vague no_verifier kb_classic kb_agentic attack --model qwen2.5:7b
 python eval/analyze.py          # -> eval/results/: summary.md, charts, results.tex, tables/*.tex
 ```
 Colab: open `main.ipynb` (Unsloth backend, T4 GPU).
