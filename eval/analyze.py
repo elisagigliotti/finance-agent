@@ -3,12 +3,13 @@
 Usage:  python eval/analyze.py   -> eval/results/summary.md, *.png and results.tex (\newcommand per number)
 """
 import sys
+import os
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "eval" / "results"
+RESULTS = Path(os.environ.get("FINANCE_RESULTS", ROOT / "eval" / "results"))
 
 
 def load() -> pd.DataFrame:
@@ -43,7 +44,8 @@ def main():
         out += ["## Numeric questions: accuracy per configuration", md(acc)]
 
         # fair comparison harness vs no harness: only the questions the baseline can answer
-        scoped = numeric[numeric["qid"].isin(numeric.loc[numeric["exp"] == "no_harness", "qid"])]
+        keys = ["model", "qid", "seed"]
+        scoped = numeric.merge(numeric.loc[numeric["exp"] == "no_harness", keys].drop_duplicates(), on=keys)
         fair = scoped.pivot_table(index="template", columns=["model", "exp"], values="correct", aggfunc="mean").round(2)
         out += ["## Same questions, with and without harness (month-scoped templates)", md(fair)]
 
